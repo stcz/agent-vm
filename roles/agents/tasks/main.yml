@@ -1,0 +1,5 @@
+---
+# To support another agent, add <name>.yml here.
+- name: install the agents
+  include_tasks: "{{ item }}.yml"
+  loop: "{{ vm_agents }}"

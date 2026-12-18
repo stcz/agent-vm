@@ -1,0 +1,41 @@
+---
+# Defaults for every VM. Override them per VM in host_vars/<name>.yml.
+
+# Name of the Incus instance and hostname of the VM
+vm_name: "{{ inventory_hostname }}"
+
+# Size and image, only used when the VM is created
+vm_image: images:debian/13
+vm_cpus: 4
+vm_memory: 8GiB
+vm_disk: 40GiB
+
+# User the agents run as: SSH login with key only, no root rights
+vm_user: agent
+vm_user_ssh_keys:
+  - "{{ lookup('file', '~/.ssh/id_ed25519.pub') }}"
+
+# Rootless Docker for vm_user
+vm_docker_rootless: true
+
+# Agents to install: claudecode, opencode, codex
+vm_agents:
+  - claudecode
+
+# Additional Debian packages, as vm_user cannot install any
+vm_extra_packages: []
+
+# OS updates are always installed automatically. Some (e.g. a new kernel) need
+# a reboot, which ends all running agent sessions.
+vm_upgrade_reboot: true
+vm_upgrade_reboot_time: "04:00"
+vm_timezone: Europe/Berlin
+
+# Incus project the VM is created in (default: the current one)
+vm_incus_project: "{{ lookup('pipe', 'incus project get-current') }}"
+
+# Ansible connects as root through Incus, so root needs no SSH access.
+ansible_connection: community.general.incus
+ansible_host: "{{ vm_name }}"
+ansible_incus_project: "{{ vm_incus_project }}"
+ansible_python_interpreter: /usr/bin/python3

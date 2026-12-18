@@ -1,0 +1,12 @@
+---
+- name: allow only the user to log in, with key
+  copy:
+    content: |
+      PermitRootLogin no
+      PasswordAuthentication no
+      KbdInteractiveAuthentication no
+      AllowUsers {{ vm_user }}
+    dest: /etc/ssh/sshd_config.d/10-agent-vm.conf
+    mode: "0644"
+    validate: /usr/sbin/sshd -G -f %s
+  notify: restart ssh

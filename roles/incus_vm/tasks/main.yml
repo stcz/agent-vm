@@ -1,0 +1,30 @@
+---
+- name: list the Incus instances
+  command: incus list --project {{ vm_incus_project }} --format csv --columns ns
+  register: incus_instances
+  changed_when: false
+  check_mode: false
+  delegate_to: localhost
+
+- name: create the VM
+  command: >-
+    incus launch {{ vm_image }} {{ vm_name }} --vm --project {{ vm_incus_project }}
+    --config limits.cpu={{ vm_cpus }}
+    --config limits.memory={{ vm_memory }}
+    --device root,size={{ vm_disk }}
+  when: incus_instances.stdout_lines | select('match', vm_name ~ ',') | length == 0
+  delegate_to: localhost
+
+- name: start the VM
+  command: incus start {{ vm_name }} --project {{ vm_incus_project }}
+  when: (vm_name ~ ',STOPPED') in incus_instances.stdout_lines
+  delegate_to: localhost
+
+# Fails until the Incus agent in the VM runs, then blocks until it is online.
+- name: wait until the VM has booted and is online
+  raw: systemctl start network-online.target
+  register: result
+  until: result.rc == 0
+  retries: 60
+  delay: 2
+  changed_when: false

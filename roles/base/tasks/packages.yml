@@ -1,0 +1,30 @@
+---
+- name: install base packages
+  apt:
+    name:
+      - bash-completion
+      - ca-certificates
+      - curl
+      - git
+      - jq
+      - less
+      - openssh-server
+      - ripgrep
+      - rsync
+      - tmux
+      - unzip
+      - vim
+      # for ansible
+      - acl
+      - python3-debian
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: install additional packages
+  apt:
+    name: "{{ vm_extra_packages }}"
+  when: vm_extra_packages | length > 0
+
+- name: set the timezone
+  community.general.timezone:
+    name: "{{ vm_timezone }}"

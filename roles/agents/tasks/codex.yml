@@ -1,0 +1,11 @@
+---
+# No apt repository available. Installed for the user only, update: codex update
+- name: install Codex
+  shell:
+    cmd: set -o pipefail; curl -fsSL https://chatgpt.com/codex/install.sh | sh
+    executable: /bin/bash
+    creates: /home/{{ vm_user }}/.local/bin/codex
+  become: true
+  become_user: "{{ vm_user }}"
+  environment:
+    CODEX_NON_INTERACTIVE: "1"

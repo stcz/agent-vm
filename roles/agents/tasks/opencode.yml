@@ -1,0 +1,9 @@
+---
+# No apt repository available. Installed for the user only, update: opencode upgrade
+- name: install opencode
+  shell:
+    cmd: set -o pipefail; curl -fsSL https://opencode.ai/install | bash
+    executable: /bin/bash
+    creates: /home/{{ vm_user }}/.opencode/bin/opencode
+  become: true
+  become_user: "{{ vm_user }}"

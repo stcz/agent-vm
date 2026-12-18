@@ -1,0 +1,5 @@
+---
+# One entry per VM. Its settings go to host_vars/<name>.yml.
+agent_vms:
+  hosts:
+    agent1:

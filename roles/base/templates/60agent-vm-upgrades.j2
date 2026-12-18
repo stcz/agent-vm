@@ -1,0 +1,13 @@
+// {{ ansible_managed }}
+APT::Periodic::Update-Package-Lists "1";
+APT::Periodic::Unattended-Upgrade "1";
+
+// Docker and Claude Code come from their own repositories.
+Unattended-Upgrade::Origins-Pattern {
+  "origin=Docker";
+  "origin=Anthropic";
+};
+
+Unattended-Upgrade::Automatic-Reboot "{{ vm_upgrade_reboot | bool | lower }}";
+Unattended-Upgrade::Automatic-Reboot-WithUsers "true";
+Unattended-Upgrade::Automatic-Reboot-Time "{{ vm_upgrade_reboot_time }}";

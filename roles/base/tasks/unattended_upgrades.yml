@@ -1,0 +1,11 @@
+---
+- name: install unattended upgrades
+  apt:
+    name: unattended-upgrades
+
+# Extends the 50unattended-upgrades of the package, which covers the OS itself.
+- name: configure unattended upgrades
+  template:
+    src: 60agent-vm-upgrades.j2
+    dest: /etc/apt/apt.conf.d/60agent-vm-upgrades
+    mode: "0644"

@@ -1,0 +1,21 @@
+---
+# Shows how to access the VMs: ansible-playbook info.yml
+- name: Show how to access the VMs
+  hosts: agent_vms
+  tasks:
+    - name: read the SSH host key fingerprint
+      command: ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
+      register: ssh_fingerprint
+      changed_when: false
+
+    - name: show access
+      debug:
+        msg:
+          - "User shell:  ssh {{ vm_user }}@{{ vm_ip }}"
+          - "Root shell:  incus shell {{ vm_name }} --project {{ vm_incus_project }}"
+          - "Files:       sftp://{{ vm_user }}@{{ vm_ip }}/home/{{ vm_user }}"
+          - "SSHFS:       mkdir -p ~/{{ vm_name }} && sshfs {{ vm_user }}@{{ vm_ip }}: ~/{{ vm_name }}"
+          - "VS Code:     code --remote ssh-remote+{{ vm_user }}@{{ vm_ip }} /home/{{ vm_user }}"
+          - "Host key:    {{ ssh_fingerprint.stdout.split()[1] }}"
+      vars:
+        vm_ip: "{{ ansible_facts['default_ipv4']['address'] }}"

@@ -1,0 +1,17 @@
+---
+- name: Create the VMs
+  hosts: agent_vms
+  gather_facts: false
+  roles:
+    - incus_vm
+
+- name: Configure the VMs
+  hosts: agent_vms
+  roles:
+    - base
+    - role: docker_rootless
+      when: vm_docker_rootless
+    - agents
+
+- name: Show how to access the VMs
+  import_playbook: info.yml

@@ -1,0 +1,68 @@
+---
+- name: add the Docker repository key
+  copy:
+    src: docker.gpg
+    dest: /etc/apt/keyrings/docker.gpg
+    mode: "0644"
+
+- name: add the Docker repository
+  deb822_repository:
+    name: docker
+    uris: "https://download.docker.com/linux/{{ ansible_facts['distribution'] | lower }}"
+    suites: "{{ ansible_facts['distribution_release'] }}"
+    components: stable
+    signed_by: /etc/apt/keyrings/docker.gpg
+  register: docker_repository
+
+- name: install Docker
+  apt:
+    name:
+      - docker-ce
+      - docker-ce-cli
+      - docker-ce-rootless-extras
+      - docker-buildx-plugin
+      - docker-compose-plugin
+      - containerd.io
+      - dbus-user-session
+      - fuse-overlayfs
+      - slirp4netns
+      - uidmap
+    update_cache: "{{ docker_repository is changed }}"
+
+- name: disable the Docker service of root
+  service:
+    name: "{{ item }}"
+    enabled: false
+    state: stopped
+  loop:
+    - docker.socket
+    - docker.service
+    - containerd.service
+
+- name: load the kernel modules the user may not load
+  community.general.modprobe:
+    name: "{{ item }}"
+    persistent: present
+  loop:
+    - br_netfilter
+    - ip_vs
+    - nf_tables
+
+- name: keep the services of the user running without a login
+  command:
+    cmd: loginctl enable-linger {{ vm_user }}
+    creates: /var/lib/systemd/linger/{{ vm_user }}
+
+- name: get the uid of the user
+  getent:
+    database: passwd
+    key: "{{ vm_user }}"
+
+- name: set up rootless Docker for the user
+  command:
+    cmd: dockerd-rootless-setuptool.sh install
+    creates: /home/{{ vm_user }}/.config/systemd/user/docker.service
+  become: true
+  become_user: "{{ vm_user }}"
+  environment:
+    XDG_RUNTIME_DIR: "/run/user/{{ ansible_facts['getent_passwd'][vm_user][1] }}"

@@ -1,0 +1,11 @@
+---
+- name: create the user
+  user:
+    name: "{{ vm_user }}"
+    shell: /bin/bash
+
+- name: set the SSH keys of the user
+  ansible.posix.authorized_key:
+    user: "{{ vm_user }}"
+    key: "{{ vm_user_ssh_keys | join('\n') }}"
+    exclusive: true
