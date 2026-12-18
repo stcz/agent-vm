@@ -16,10 +16,18 @@ On the machine with Incus:
 
 ## Usage
 
-1. Add the VM to `inventory.yml`.
-2. Set its options in `host_vars/<name>.yml`. All options and their defaults are
-   in `group_vars/agent_vms.yml`.
-3. Create it:
+1. Copy the examples. Git ignores the copies, so your VMs stay out of the
+   repository:
+
+   ```
+   cp inventory.ini.example inventory.ini
+   cp host_vars/agent1.yml.example host_vars/agent1.yml
+   ```
+
+2. List your VMs in `inventory.ini`.
+3. Set the options of each VM in `host_vars/<name>.yml`. All options and their
+   defaults are in `group_vars/agent_vms.yml`.
+4. Create them:
 
    ```
    ansible-playbook site.yml                 # all VMs
@@ -82,6 +90,20 @@ VS Code runs on your machine, the files, terminals and Claude Code in the VM.
 
 A reboot ends all running agent sessions. Containers with a restart policy start
 again.
+
+## Snapshots
+
+Create a snapshot of a VM, e.g. before a risky change:
+
+```
+incus snapshot create agent1 before-change
+```
+
+How to list, restore, schedule and delete snapshots is described in the
+[Incus documentation](https://linuxcontainers.org/incus/docs/main/howto/instances_backup/#use-snapshots-for-instance-backup).
+
+If Incus reports that the project does not allow snapshots, an Incus admin has to
+allow them: `incus project set <project> restricted.snapshots=allow`
 
 ## Delete a VM
 

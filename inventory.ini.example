@@ -1,0 +1,9 @@
+# Example inventory. Copy it to inventory.ini, which is ignored by git:
+#   cp inventory.ini.example inventory.ini
+
+# One line per VM. The options of a VM go to host_vars/<name>.yml. The name is
+# also the name of the Incus instance, unless vm_name is set there.
+[agent_vms]
+agent1
+# agent2
+# agent3

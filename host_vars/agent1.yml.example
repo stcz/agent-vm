@@ -1,0 +1,27 @@
+---
+# Example options of one VM. Copy it to host_vars/<name>.yml, with the name from
+# inventory.ini. These files are ignored by git:
+#   cp host_vars/agent1.yml.example host_vars/agent1.yml
+#
+# All options are optional, see group_vars/agent_vms.yml for the defaults.
+
+# Name of the Incus instance and hostname of the VM
+vm_name: agent1
+
+# User the agents run as, and the public SSH keys that may log in as this user
+vm_user: agent
+vm_user_ssh_keys:
+  - "{{ lookup('file', '~/.ssh/id_ed25519.pub') }}"
+  # - "ssh-ed25519 AAAA... me@laptop"
+
+# Rootless Docker for the user
+vm_docker_rootless: true
+
+# Agents to install: claudecode, opencode, codex
+vm_agents:
+  - claudecode
+  - opencode
+
+# Reboot at this time if an update needs it
+vm_upgrade_reboot: true
+vm_upgrade_reboot_time: "04:00"

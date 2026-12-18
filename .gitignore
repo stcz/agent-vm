@@ -1,2 +1,7 @@
 *.retry
 .vault_pass
+
+# Your own VMs, see the .example files
+/inventory.ini
+/host_vars/*
+!/host_vars/*.example
