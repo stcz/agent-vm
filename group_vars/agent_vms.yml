@@ -25,10 +25,13 @@ vm_agents:
 # Additional Debian packages, as vm_user cannot install any
 vm_extra_packages: []
 
-# OS updates are always installed automatically. Some (e.g. a new kernel) need
-# a reboot, which ends all running agent sessions.
-vm_upgrade_reboot: true
-vm_upgrade_reboot_time: "04:00"
+# Install updates automatically. false: unattended-upgrades is not installed.
+vm_unattended_upgrades: true
+
+# Some updates (e.g. a new kernel) need a reboot, which ends all running agent
+# sessions. Time of this reboot, in quotes: "04:00". instant: right after the
+# update. false: no automatic reboot.
+vm_upgrade_reboot_time: false
 vm_timezone: Europe/Berlin
 
 # Incus project the VM is created in (default: the current one)

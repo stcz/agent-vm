@@ -1,7 +1,18 @@
 ---
-- name: install unattended upgrades
+- name: check the reboot time
+  assert:
+    that: >-
+      vm_upgrade_reboot_time is false or
+      vm_upgrade_reboot_time is string and
+      vm_upgrade_reboot_time is match('^(instant|([01][0-9]|2[0-3]):[0-5][0-9])$')
+    fail_msg: vm_upgrade_reboot_time has to be a time in quotes ("04:00"), instant or false
+    quiet: true
+
+- name: install or remove unattended upgrades
   apt:
     name: unattended-upgrades
+    state: "{{ 'present' if vm_unattended_upgrades else 'absent' }}"
+    purge: true
 
 # Extends the 50unattended-upgrades of the package, which covers the OS itself.
 - name: configure unattended upgrades
@@ -9,3 +20,10 @@
     src: 60agent-vm-upgrades.j2
     dest: /etc/apt/apt.conf.d/60agent-vm-upgrades
     mode: "0644"
+  when: vm_unattended_upgrades
+
+- name: remove the configuration of unattended upgrades
+  file:
+    path: /etc/apt/apt.conf.d/60agent-vm-upgrades
+    state: absent
+  when: not vm_unattended_upgrades

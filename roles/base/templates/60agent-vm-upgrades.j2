@@ -8,6 +8,10 @@ Unattended-Upgrade::Origins-Pattern {
   "origin=Anthropic";
 };
 
-Unattended-Upgrade::Automatic-Reboot "{{ vm_upgrade_reboot | bool | lower }}";
+{% if vm_upgrade_reboot_time %}
+Unattended-Upgrade::Automatic-Reboot "true";
 Unattended-Upgrade::Automatic-Reboot-WithUsers "true";
-Unattended-Upgrade::Automatic-Reboot-Time "{{ vm_upgrade_reboot_time }}";
+Unattended-Upgrade::Automatic-Reboot-Time "{{ 'now' if vm_upgrade_reboot_time == 'instant' else vm_upgrade_reboot_time }}";
+{% else %}
+Unattended-Upgrade::Automatic-Reboot "false";
+{% endif %}

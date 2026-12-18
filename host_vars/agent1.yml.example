@@ -22,6 +22,9 @@ vm_agents:
   - claudecode
   - opencode
 
-# Reboot at this time if an update needs it
-vm_upgrade_reboot: true
+# Install updates automatically
+vm_unattended_upgrades: true
+
+# If an update needs a reboot: time of the reboot (in quotes), instant, or false
+# for no automatic reboot
 vm_upgrade_reboot_time: "04:00"

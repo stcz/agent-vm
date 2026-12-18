@@ -48,8 +48,8 @@ e.g. if the IP address has changed, with `ansible-playbook info.yml`.
 | `vm_docker_rootless` | Rootless Docker for the user |
 | `vm_agents` | List of `claudecode`, `opencode`, `codex` |
 | `vm_extra_packages` | Additional packages to install |
-| `vm_upgrade_reboot` | Reboot if an update needs it |
-| `vm_upgrade_reboot_time` | Time of this reboot |
+| `vm_unattended_upgrades` | Install updates automatically (default: `true`) |
+| `vm_upgrade_reboot_time` | When to reboot if an update needs it: a time like `"04:00"`, `instant`, or `false` for never (default) |
 | `vm_image`, `vm_cpus`, `vm_memory`, `vm_disk` | Only used when the VM is created |
 
 ## Access
@@ -87,6 +87,9 @@ VS Code runs on your machine, the files, terminals and Claude Code in the VM.
 | OS, Docker, Claude Code | unattended-upgrades, daily |
 | opencode | you: `opencode upgrade` |
 | Codex | you: `codex update` |
+
+With `vm_unattended_upgrades: false`, unattended-upgrades is not installed. Then
+update the VM yourself in the root shell: `apt update && apt upgrade`
 
 A reboot ends all running agent sessions. Containers with a restart policy start
 again.
