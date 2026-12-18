@@ -30,8 +30,8 @@ On the machine with Incus:
 4. Create them:
 
    ```
-   ansible-playbook site.yml                 # all VMs
-   ansible-playbook site.yml --limit agent1  # one VM
+   ansible-playbook deploy.yml                 # all VMs
+   ansible-playbook deploy.yml --limit agent1  # one VM
    ```
 
 Run it again after changing an option. Turning Docker off or removing an agent
