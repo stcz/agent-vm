@@ -1,4 +1,9 @@
 ---
+- name: Install SSH server
+  apt:
+    name: openssh-server
+    state: present
+
 - name: allow only the user to log in, with key
   copy:
     content: |
